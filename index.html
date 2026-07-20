@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+       
+        .frm{
+            display:flex;
+            justify-content: center;
+        }
+        .heading{
+            font-size:2.5rem;
+            font-family:'Times New Roman', Times, serif;
+          
+        }
+        .text{
+            font-size:1.5rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+       ul{
+        margin:0;
+        padding:0;
+        list-style: none;
+       
+       }
+    </style>
+</head>
+<body style="background-color: #FBEFEF; color:#000000">
+    <div class="container-fluid  ">
+        <div class="row justify-content-evenly ">
+            <div class=" col-11 col-md-9 frm  border  border-3 border-light rounded-3 mt-5 mb-3" style="background-color:#FFE2E2;">
+                <h1 class="heading">BMI CALCULATOR</h1>
+            </div>
+        </div>
+    </div>
+
+
+
+  <div class="container-fluid ">
+    <div class="row justify-content-evenly parent ">
+         
+
+        <div class=" col-11 col-md-9 frm border  border-3 border-light rounded-3 mt-3 " style="background-color: #C5B3D3; padding:20px;">
+           
+            <form>
+  <div class="mb-3">
+    <label for="height" class="form-label text">Height : </label>
+    <input type="number" class="form-control  " id="height" placeholder="Height in Cm">
+    
+  </div>
+  <div class="mb-3">
+    <label for="weight" class="form-label text">Weight : </label>
+    <input type="number" class="form-control " id="weight" placeholder="Weight in Kg" >
+  </div>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-secondary" id="submitbtn">Calculate</button>
+        <button type="button" class="btn btn-success" id="refreshbtn">Refresh</button>
+    </div>
+
+</form>
+
+
+        </div>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="row justify-content-evenly">
+        <div class=" col-11 col-md-9 border  border-3 border-light rounded-3  " style="background-color: #C5B3D3; padding:10px;">
+         <div class="form-floating ">
+  <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2Disabled" style="height: 150px ; resize: none;" disabled></textarea>
+  <label for="floatingTextarea2Disabled">
+      
+        <ul><strong>Note : </strong>
+            <li>BMI less than <strong>18.5</strong>: Underweight</li>
+            <li>BMI between <strong>18.5</strong> and <strong>24.9</strong>: Healthy Weight</li>
+            <li>BMI between <strong>25.0</strong> and <strong>29.9</strong>: Overweight</li>
+            <li>BMI <strong>30.0</strong> or higher: Obesity</li>
+        </ul>
+  </label>
+</div>
+        </div>
+    </div>
+  </div>
+</body>
+<script>
+   document.querySelector("#submitbtn").addEventListener( "click",function(e){
+    e.preventDefault()
+    const height= Number( document.querySelector("#height").value)
+    const weight= Number(document.querySelector("#weight").value)
+    if(height == 0 || isNaN(height) || height<0){
+        alert("Enter Valid Height")
+    }
+   else if(weight === 0 || isNaN(weight)|| weight<0){
+        alert("Enter Valid Weight")
+    }
+    else{
+    const bmi=(weight/(height**2))*(10000)
+    const BMI=bmi.toFixed(1)
+        if(BMI <18.5){
+            document.querySelector("ul").innerHTML=` Your Calculated BMI is ${BMI} <br> <strong>Underweight</strong>`
+              
+        }
+        else if(BMI>=18.5 && BMI<=24.9){
+              document.querySelector("ul").innerHTML=` Your Calculated BMI is ${BMI} <br><strong>Healthy(Normal) Weight </strong>`
+        }
+         else if(BMI>=25.0 && BMI<=29.9){
+              document.querySelector("ul").innerHTML=` Your Calculated BMI is ${BMI} <br> <strong> Overweight </strong>`
+        }
+        else{
+               document.querySelector("ul").innerHTML=` Your Calculated BMI is ${BMI} <br> <strong> Obesity </strong>`
+        }
+    }
+   })
+
+   document.querySelector("#refreshbtn").addEventListener("click", function(e){
+    location.reload()
+   })
+
+</script>
+
+</html>
